@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmo-merging"
+version = "0.1.0"
+description = "Centralized multi-objective LoRA merging for image classification"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<3", "scipy>=1.10", "torch>=2.6", "torchvision>=0.21",
+    "transformers>=4.56,<5", "safetensors>=0.5", "pillow>=9"
+]
+
+[project.optional-dependencies]
+benchmarks = ["torchgeo>=0.6,<0.7", "h5py>=3", "gdown>=5"]
+
+[tool.setuptools.packages.find]
+include = ["cmo_merging*"]
